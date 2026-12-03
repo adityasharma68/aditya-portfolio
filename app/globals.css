@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-line;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-ink text-text font-body antialiased;
+  }
+
+  ::selection {
+    @apply bg-teal/30 text-text;
+  }
+
+  /* Keyboard focus is always visible */
+  :focus-visible {
+    outline: 2px solid #45d0c0;
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
+  /* Slim, quiet scrollbar that fits the console aesthetic */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0b0f14;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #223041;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #2c3e54;
+  }
+}
+
+@layer utilities {
+  .json-key {
+    color: #7fd7cd;
+  }
+  .json-string {
+    color: #f2b134;
+  }
+  .json-punct {
+    color: #566579;
+  }
+
+  .reveal {
+    opacity: 0;
+  }
+  .reveal.is-visible {
+    animation: fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Sci-fi HUD utilities */
+  .hud-grid-bg {
+    background-color: #060d14;
+    background-image:
+      radial-gradient(circle at 22% 42%, rgba(34, 211, 238, 0.08), transparent 45%),
+      radial-gradient(circle at 78% 20%, rgba(14, 165, 233, 0.06), transparent 45%),
+      linear-gradient(to right, rgba(34, 211, 238, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.035) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+  }
+
+  .hud-panel {
+    background: linear-gradient(180deg, rgba(12, 24, 36, 0.92) 0%, rgba(8, 16, 26, 0.94) 100%);
+    border: 1px solid rgba(34, 211, 238, 0.24);
+    box-shadow:
+      inset 0 1px 0 rgba(34, 211, 238, 0.12),
+      0 0 24px rgba(6, 182, 212, 0.06);
+  }
+
+  .hud-glow-cyan {
+    box-shadow:
+      0 0 18px rgba(34, 211, 238, 0.28),
+      inset 0 0 14px rgba(34, 211, 238, 0.14);
+  }
+
+  .hud-hazard-stripes {
+    background-image: repeating-linear-gradient(
+      -55deg,
+      rgba(245, 158, 11, 0.9),
+      rgba(245, 158, 11, 0.9) 5px,
+      rgba(10, 16, 24, 0.95) 5px,
+      rgba(10, 16, 24, 0.95) 10px
+    );
+  }
+
+  .hud-chamfer {
+    clip-path: polygon(
+      12px 0%,
+      calc(100% - 12px) 0%,
+      100% 12px,
+      100% calc(100% - 12px),
+      calc(100% - 12px) 100%,
+      12px 100%,
+      0% calc(100% - 12px),
+      0% 12px
+    );
+  }
+
+  /* Holographic AI Avatar animations */
+  @keyframes holo-breathe {
+    0%, 100% {
+      transform: translateY(0px) scale(1);
+    }
+    50% {
+      transform: translateY(-2.5px) scale(1.012);
+    }
+  }
+
+  @keyframes holo-scan {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    20% {
+      opacity: 0.75;
+    }
+    80% {
+      opacity: 0.75;
+    }
+    100% {
+      transform: translateY(220%);
+      opacity: 0;
+    }
+  }
+
+  @keyframes holo-particle {
+    0% {
+      transform: translateY(0px) scale(0.8);
+      opacity: 0;
+    }
+    25% {
+      opacity: 0.85;
+    }
+    100% {
+      transform: translateY(-48px) scale(0.35);
+      opacity: 0;
+    }
+  }
+
+  @keyframes holo-blink {
+    0%, 92%, 100% {
+      opacity: 0;
+    }
+    95%, 97% {
+      opacity: 0.45;
+    }
+  }
+
+  @keyframes holo-search {
+    0%, 100% {
+      transform: translateX(0px) rotate(0deg);
+    }
+    30% {
+      transform: translateX(-2px) rotate(-1.2deg);
+    }
+    70% {
+      transform: translateX(2px) rotate(1.2deg);
+    }
+  }
+
+  @keyframes holo-speak {
+    0%, 100% {
+      transform: translateY(0px) scale(1.015) rotate(0deg);
+    }
+    25% {
+      transform: translateY(-1.5px) scale(1.022) rotate(-0.4deg);
+    }
+    55% {
+      transform: translateY(0.5px) scale(1.018) rotate(0.4deg);
+    }
+    80% {
+      transform: translateY(-1px) scale(1.02) rotate(-0.2deg);
+    }
+  }
+
+  @keyframes holo-lip {
+    0%, 100% {
+      transform: scaleY(0.35) scaleX(0.92);
+      opacity: 0.15;
+    }
+    20% {
+      transform: scaleY(1.1) scaleX(1);
+      opacity: 0.55;
+    }
+    40% {
+      transform: scaleY(0.5) scaleX(0.95);
+      opacity: 0.25;
+    }
+    65% {
+      transform: scaleY(1.25) scaleX(1.02);
+      opacity: 0.6;
+    }
+    85% {
+      transform: scaleY(0.6) scaleX(0.96);
+      opacity: 0.3;
+    }
+  }
+
+  @keyframes holo-wave {
+    0%, 100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+
+  .animate-holo-breathe {
+    animation: holo-breathe 4.2s ease-in-out infinite;
+  }
+
+  .animate-holo-scan {
+    animation: holo-scan 1.7s linear infinite;
+  }
+
+  .animate-holo-particle {
+    animation: holo-particle 2.8s ease-out infinite;
+  }
+
+  .animate-holo-blink {
+    animation: holo-blink 5.5s ease-in-out infinite;
+  }
+
+  .animate-holo-search {
+    animation: holo-search 2.2s ease-in-out infinite;
+  }
+
+  .animate-holo-speak {
+    animation: holo-speak 1.5s ease-in-out infinite;
+  }
+
+  .animate-holo-lip {
+    animation: holo-lip 0.65s ease-in-out infinite;
+  }
+
+  @keyframes os-float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+
+  .animate-os-float {
+    animation: os-float 7s ease-in-out infinite;
+  }
+
+  .animate-holo-wave {
+    animation: holo-wave 0.55s ease-in-out infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+  }
+}
