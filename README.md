@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Aditya Sharma — Portfolio
 
 A personal portfolio built with **Next.js 14 (App Router)**, **TypeScript**, and **Tailwind CSS**.
@@ -88,3 +89,7 @@ components/     Reusable, single-purpose UI components
 lib/data.ts     All resume content — single source of truth
 public/         Résumé PDF and static assets
 ```
+=======
+# aditya-portfolio
+Creating my PORTFOLIO
+>>>>>>> 79909dc18ff698f96f1b8376c11e20f74cd2ba02
